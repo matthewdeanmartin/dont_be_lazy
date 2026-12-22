@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Setup Python 3.13
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with: {python-version: '3.13'}
       - uses: hynek/setup-cached-uv@v2.6.0
       - name: Sync dependencies
