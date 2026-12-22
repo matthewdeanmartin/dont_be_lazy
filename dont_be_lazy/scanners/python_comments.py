@@ -370,10 +370,9 @@ def match_comment(
         )
         block_state.setdefault("fmt_off", []).append(sup)
         results.append(sup)
-    elif FMT_ON.search(comment):
-        if block_state.get("fmt_off"):
-            open_sup = block_state["fmt_off"].pop()
-            open_sup.end_line = line
+    elif FMT_ON.search(comment) and block_state.get("fmt_off"):
+        open_sup = block_state["fmt_off"].pop()
+        open_sup.end_line = line
 
     # --- isort: skip_file ---
     if ISORT_SKIP_FILE.search(comment):
@@ -405,10 +404,9 @@ def match_comment(
         )
         block_state.setdefault("isort_off", []).append(sup)
         results.append(sup)
-    elif ISORT_ON.search(comment):
-        if block_state.get("isort_off"):
-            open_sup = block_state["isort_off"].pop()
-            open_sup.end_line = line
+    elif ISORT_ON.search(comment) and block_state.get("isort_off"):
+        open_sup = block_state["isort_off"].pop()
+        open_sup.end_line = line
 
     # --- pragma: no cover ---
     if PRAGMA_NO_COVER.search(comment):
@@ -495,10 +493,9 @@ def match_comment(
         )
         block_state.setdefault("autopep8_off", []).append(sup)
         results.append(sup)
-    elif AUTOPEP8_ON.search(comment):
-        if block_state.get("autopep8_off"):
-            open_sup = block_state["autopep8_off"].pop()
-            open_sup.end_line = line
+    elif AUTOPEP8_ON.search(comment) and block_state.get("autopep8_off"):
+        open_sup = block_state["autopep8_off"].pop()
+        open_sup.end_line = line
 
     # --- yapf: disable/enable ---
     if YAPF_DISABLE.search(comment):
@@ -514,10 +511,9 @@ def match_comment(
         )
         block_state.setdefault("yapf_disable", []).append(sup)
         results.append(sup)
-    elif YAPF_ENABLE.search(comment):
-        if block_state.get("yapf_disable"):
-            open_sup = block_state["yapf_disable"].pop()
-            open_sup.end_line = line
+    elif YAPF_ENABLE.search(comment) and block_state.get("yapf_disable"):
+        open_sup = block_state["yapf_disable"].pop()
+        open_sup.end_line = line
 
     # --- NOSONAR ---
     if NOSONAR.search(comment):
