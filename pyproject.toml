@@ -4,7 +4,7 @@ version = "0.1.2"
 description = "Tool that finds evidence of past skipped linting"
 readme = "README.md"
 authors = [{ name = "Matthew Martin", email = "matthewdeanmartin@gmail.com" }]
-keywords = ["dont_be_lazy"]
+keywords = ["linting", "static-analysis", "noqa", "type-ignore", "code-quality"]
 license = "MIT"
 requires-python = ">=3.11"
 classifiers = [
@@ -17,6 +17,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = []
 
